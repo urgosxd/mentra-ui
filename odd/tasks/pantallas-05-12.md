@@ -33,7 +33,7 @@ S8 — "12 · Alertas" (node `398114963:6138`, 1440×1180): a page story `Pages/
 | T6 | S6 | Screen 10 · Documentos | gentle-ai-worker, test-first | `84bb6c9` — done |
 | T7 | S7 | Screen 11 · Empresa | gentle-ai-worker, test-first | `ff1c64a` — done |
 | T8 | S8 | Screen 12 · Alertas | gentle-ai-worker, test-first | `a4466a9` — done |
-| T9 | S1-S8 | Parity check against all eight frames, rail registration in `MENTRA_SECTIONS`, docs | gentle-ai-worker, test-first | `b6352dd` (rail + guard) + docs commit — done |
+| T9 | S1-S8 | Parity check against all eight frames, rail registration in `MENTRA_SECTIONS`, docs | gentle-ai-worker, test-first | `b6352dd` (rail + guard) + docs commit `3b6ce3a` — done |
 
 All eight task commits were verified with `git log --oneline` before being written here; every hash matches its task and no task was reordered.
 

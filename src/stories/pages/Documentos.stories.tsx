@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { Documentos } from '../../prototype/screens/Documentos';
 
 const meta = {
@@ -327,7 +327,7 @@ export const Default: Story = {
     // a single 16px line inside the 247px box. Chromium measures that same string at
     // 249px, so it wraps like its neighbours and all four tiles close at 115px; the
     // grid still closes at the export's 131px.
-    expect(cards2.map((card) => box(card).h)).toEqual([115, 115, 115, 115]);
+    await waitFor(() => expect(cards2.map((card) => box(card).h)).toEqual([115, 115, 115, 115]));
     expect(cards2.map((card) => card.querySelector('[data-tone]')?.textContent)).toEqual([
       'Obligatorio',
       'Opcional',

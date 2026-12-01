@@ -3,6 +3,7 @@
 // router, no state and no persistence: `current` is a prop, `onNavigate` only
 // requests a change, and each screen keeps rendering from its own fixtures.
 import { useCallback, type ComponentType } from "react";
+import { Apariencia } from "./screens/Apariencia";
 import { Asistencia } from "./screens/Asistencia";
 import { Horarios } from "./screens/Horarios";
 import { IndicadoresVentas } from "./screens/IndicadoresVentas";
@@ -10,7 +11,7 @@ import { Personal } from "./screens/Personal";
 import { Talento } from "./screens/Talento";
 
 /** Screens the shell can show, one per accepted prototype frame. */
-export type ScreenId = "indicadores" | "personal" | "horarios" | "asistencia" | "talento";
+export type ScreenId = "indicadores" | "personal" | "horarios" | "asistencia" | "talento" | "apariencia";
 
 /** Sidebar label of each screen, spelled as `MENTRA_SECTIONS` spells it. */
 const SCREEN_LABEL: Record<ScreenId, string> = {
@@ -19,6 +20,7 @@ const SCREEN_LABEL: Record<ScreenId, string> = {
   horarios: "Horarios",
   asistencia: "Asistencia",
   talento: "Talento",
+  apariencia: "Apariencia",
 };
 
 /** Every screen is a plain component that brings its own fixtures and its own chrome. */
@@ -28,6 +30,7 @@ const SCREEN_COMPONENT: Record<ScreenId, ComponentType<{ onNavSelect?: (item: st
   horarios: Horarios,
   asistencia: Asistencia,
   talento: Talento,
+  apariencia: Apariencia,
 };
 
 /** Reverse map of the rail labels. Items missing here (`Dashboard`, reports, ...) have no frame. */

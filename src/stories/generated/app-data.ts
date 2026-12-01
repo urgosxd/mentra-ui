@@ -8,8 +8,15 @@ export const MENTRA_SECTIONS: SidebarSectionData[] = [
   { label: "Analíticas", items: ["Indicadores", "Reportes"] },
   { label: "Finanzas", items: ["Flujo de Caja", "Estado de Resultados", "Punto de Equilibrio"] },
   { label: "Operaciones", items: ["Food Cost", "Inventarios"] },
-  { label: "RRHH", items: ["Personal", "Horarios", "Asistencia"] },
-  { label: "Configuración", items: ["Apariencia", "Usuarios"] },
+  { label: "RRHH", items: ["Personal", "Horarios", "Asistencia", "Talento"] },
+  // Screens 05-12 are drawn by the pdf4 frames, which also highlight their rail
+  // entries. The pdf3 export this list was transcribed from stops at `Usuarios`, so
+  // the six remaining labels are appended here additively: the items above keep
+  // their labels and order, and every one of them is a screen the shell can show.
+  {
+    label: "Configuración",
+    items: ["Apariencia", "Usuarios", "Políticas", "Áreas", "Documentos", "Empresa", "Alertas"],
+  },
 ];
 
 export const SHIFT_TONES = [

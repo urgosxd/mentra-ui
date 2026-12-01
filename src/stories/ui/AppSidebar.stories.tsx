@@ -26,6 +26,31 @@ function getNav(canvasElement: HTMLElement): HTMLElement {
   return nav as HTMLElement;
 }
 
+// The rail the pdf4 frames draw, label by label and group by group, in order. Read
+// from `App Sidebar > Navegación` in the live design: the pdf3 export this component
+// was generated from stops at `Usuarios`, while every frame for screens 05-12 also
+// highlights `Talento` under RRHH and `Políticas`, `Áreas`, `Documentos`, `Empresa`
+// and `Alertas` under CONFIGURACIÓN. T9 registers those six items additively, so the
+// pre-existing items must keep their exact labels and their order.
+const DESIGN_RAIL: { section: string; items: string[] }[] = [
+  { section: 'Analíticas', items: ['Indicadores', 'Reportes'] },
+  { section: 'Finanzas', items: ['Flujo de Caja', 'Estado de Resultados', 'Punto de Equilibrio'] },
+  { section: 'Operaciones', items: ['Food Cost', 'Inventarios'] },
+  { section: 'RRHH', items: ['Personal', 'Horarios', 'Asistencia', 'Talento'] },
+  {
+    section: 'Configuración',
+    items: ['Apariencia', 'Usuarios', 'Políticas', 'Áreas', 'Documentos', 'Empresa', 'Alertas']
+  }
+];
+
+/** Each collapsible group with its header label and the item labels in DOM order. */
+function railGroups(nav: HTMLElement) {
+  return Array.from(nav.querySelectorAll('[data-open]')).map((group) => ({
+    section: group.querySelector('button[aria-expanded] > span')?.textContent ?? '',
+    items: Array.from(group.querySelectorAll('li button')).map((item) => item.textContent)
+  }));
+}
+
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const aside = canvasElement.querySelector('aside');
@@ -35,8 +60,8 @@ export const Default: Story = {
     const nav = getNav(canvasElement);
     expect(nav.getAttribute('aria-label')).toBe('Navegación principal');
 
-    // Dashboard + 12 items across the five groups.
-    expect(nav.querySelectorAll('[data-state]')).toHaveLength(13);
+    // Dashboard + the 18 items across the five groups.
+    expect(nav.querySelectorAll('[data-state]')).toHaveLength(19);
     expect(nav.querySelectorAll('button[aria-expanded]')).toHaveLength(5);
 
     // Exactly one active route, and it is the Personal item drawn in the export.
@@ -45,6 +70,22 @@ export const Default: Story = {
     expect(current[0].textContent).toBe('Personal');
 
     expect(aside?.textContent).toContain('Con tecnología de');
+  }
+};
+
+// Design parity for screens 05-12: the six rail entries the pdf4 frames draw and the
+// pdf3 export misses are rendered, in their design groups and positions, and every
+// pre-existing item is still there with its exact label and order.
+export const RegistersScreens05To12: Story = {
+  play: async ({ canvasElement }) => {
+    const nav = getNav(canvasElement);
+
+    expect(railGroups(nav)).toEqual(DESIGN_RAIL);
+
+    // `Dashboard` is drawn above the groups and keeps that place and its label.
+    const rows = Array.from(nav.querySelectorAll('[data-state]'));
+    expect(rows[0].textContent).toBe('Dashboard');
+    expect(rows).toHaveLength(19);
   }
 };
 

@@ -3,13 +3,33 @@
 // router, no state and no persistence: `current` is a prop, `onNavigate` only
 // requests a change, and each screen keeps rendering from its own fixtures.
 import { useCallback, type ComponentType } from "react";
+import { Alertas } from "./screens/Alertas";
+import { Apariencia } from "./screens/Apariencia";
+import { Areas } from "./screens/Areas";
 import { Asistencia } from "./screens/Asistencia";
+import { Documentos } from "./screens/Documentos";
+import { Empresa } from "./screens/Empresa";
 import { Horarios } from "./screens/Horarios";
 import { IndicadoresVentas } from "./screens/IndicadoresVentas";
 import { Personal } from "./screens/Personal";
+import { Politicas } from "./screens/Politicas";
+import { Talento } from "./screens/Talento";
+import { Usuarios } from "./screens/Usuarios";
 
 /** Screens the shell can show, one per accepted prototype frame. */
-export type ScreenId = "indicadores" | "personal" | "horarios" | "asistencia";
+export type ScreenId =
+  | "indicadores"
+  | "personal"
+  | "horarios"
+  | "asistencia"
+  | "talento"
+  | "apariencia"
+  | "usuarios"
+  | "politicas"
+  | "areas"
+  | "documentos"
+  | "empresa"
+  | "alertas";
 
 /** Sidebar label of each screen, spelled as `MENTRA_SECTIONS` spells it. */
 const SCREEN_LABEL: Record<ScreenId, string> = {
@@ -17,6 +37,14 @@ const SCREEN_LABEL: Record<ScreenId, string> = {
   personal: "Personal",
   horarios: "Horarios",
   asistencia: "Asistencia",
+  talento: "Talento",
+  apariencia: "Apariencia",
+  usuarios: "Usuarios",
+  politicas: "Políticas",
+  areas: "Áreas",
+  documentos: "Documentos",
+  empresa: "Empresa",
+  alertas: "Alertas",
 };
 
 /** Every screen is a plain component that brings its own fixtures and its own chrome. */
@@ -25,6 +53,14 @@ const SCREEN_COMPONENT: Record<ScreenId, ComponentType<{ onNavSelect?: (item: st
   personal: Personal,
   horarios: Horarios,
   asistencia: Asistencia,
+  talento: Talento,
+  apariencia: Apariencia,
+  usuarios: Usuarios,
+  politicas: Politicas,
+  areas: Areas,
+  documentos: Documentos,
+  empresa: Empresa,
+  alertas: Alertas,
 };
 
 /** Reverse map of the rail labels. Items missing here (`Dashboard`, reports, ...) have no frame. */

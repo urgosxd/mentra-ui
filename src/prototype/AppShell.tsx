@@ -9,9 +9,17 @@ import { Horarios } from "./screens/Horarios";
 import { IndicadoresVentas } from "./screens/IndicadoresVentas";
 import { Personal } from "./screens/Personal";
 import { Talento } from "./screens/Talento";
+import { Usuarios } from "./screens/Usuarios";
 
 /** Screens the shell can show, one per accepted prototype frame. */
-export type ScreenId = "indicadores" | "personal" | "horarios" | "asistencia" | "talento" | "apariencia";
+export type ScreenId =
+  | "indicadores"
+  | "personal"
+  | "horarios"
+  | "asistencia"
+  | "talento"
+  | "apariencia"
+  | "usuarios";
 
 /** Sidebar label of each screen, spelled as `MENTRA_SECTIONS` spells it. */
 const SCREEN_LABEL: Record<ScreenId, string> = {
@@ -21,6 +29,7 @@ const SCREEN_LABEL: Record<ScreenId, string> = {
   asistencia: "Asistencia",
   talento: "Talento",
   apariencia: "Apariencia",
+  usuarios: "Usuarios",
 };
 
 /** Every screen is a plain component that brings its own fixtures and its own chrome. */
@@ -31,6 +40,7 @@ const SCREEN_COMPONENT: Record<ScreenId, ComponentType<{ onNavSelect?: (item: st
   asistencia: Asistencia,
   talento: Talento,
   apariencia: Apariencia,
+  usuarios: Usuarios,
 };
 
 /** Reverse map of the rail labels. Items missing here (`Dashboard`, reports, ...) have no frame. */
